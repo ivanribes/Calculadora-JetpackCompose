@@ -9,23 +9,56 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
+data class ColoresCalculadora(
+    val historial: Color,
+    val ayuda: Color,
+    val salir: Color
+)
+
+private val ColoresClaros = ColoresCalculadora(
+    historial = HistorialClaro,
+    ayuda = AyudaClaro,
+    salir = SalirClaro
+)
+
+private val ColoresOscuros = ColoresCalculadora(
+    historial = HistorialOscuro,
+    ayuda = AyudaOscuro,
+    salir = SalirOscuro
+)
+
+private val LocalColoresCalculadora = staticCompositionLocalOf {
+    ColoresClaros
+}
+
+object TemaCalculadora {
+    val colores: ColoresCalculadora
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalColoresCalculadora.current
+}
 private val DarkColorScheme = darkColorScheme(
     primary = PantallaOscura,
-    secondary = TextoSecundarioOscuro,
+    onPrimary = Color.White,
     background = FondoOscuro,
     surface = TecladoOscuro,
-    onBackground = Color.White
+    onBackground = Color.White,
+    secondary = TextoSecundarioOscuro
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = PantallaClara,
-    secondary = TextoSecundarioClaro,
+    onPrimary = Color(0xFF130B0B),
     background = FondoClaro,
     surface = TecladoClaro,
-    onBackground = Color.White
+    onBackground = Color.White,
+    secondary = TextoSecundarioClaro
 )
 
     /* Other default colors to override
@@ -55,10 +88,15 @@ fun CalculadoraJCIvanRibesTheme(
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
+    val coloresCalculadora = if (darkTheme) ColoresOscuros else ColoresClaros
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(
+        LocalColoresCalculadora provides coloresCalculadora
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }
