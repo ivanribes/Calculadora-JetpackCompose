@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -38,20 +40,24 @@ import com.ivanribes.calculadorajcivanribes.ui.theme.FondoClaro
 
 
 @Composable
-fun InicioScreen() {
+fun InicioScreen(onEmpezar: () -> Unit) {
 
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxHeight()
             .background(MaterialTheme.colorScheme.background)
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(top = 70.dp)
-            ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 70.dp)
+                .height(160.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
             Text(text = "CALCULADORA",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
@@ -80,7 +86,7 @@ fun InicioScreen() {
         Column(Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = {},
+            Button(onClick = onEmpezar,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(65.dp),
@@ -92,7 +98,8 @@ fun InicioScreen() {
                     fontSize = 22.sp)
             }
             Text(text = "Creado por Ivan Ribés",
-                color = MaterialTheme.colorScheme.secondary)
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.height(20.dp))
         }
     }
 }
@@ -112,7 +119,7 @@ fun InicioScreenPre() {
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                InicioScreen()
+                InicioScreen({})
             }
         }
     }
@@ -133,7 +140,7 @@ fun InicioScreenPreDark() {
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                InicioScreen()
+                InicioScreen({})
             }
         }
     }

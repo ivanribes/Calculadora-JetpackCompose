@@ -6,14 +6,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,37 +29,67 @@ import com.ivanribes.calculadorajcivanribes.ui.theme.CalculadoraJCIvanRibesTheme
 import com.ivanribes.calculadorajcivanribes.ui.theme.TemaCalculadora
 
 @Composable
-fun CalculadoraScreen() {
+fun CalculadoraScreen(onSalir: () -> Unit) {
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(20.dp)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.Center
     ) {
+
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            BotonControl("H", TemaCalculadora.colores.historial)
-            BotonControl("?", TemaCalculadora.colores.ayuda)
-            BotonControl("X", TemaCalculadora.colores.salir)
+            BotonControl(
+                "H",
+                TemaCalculadora.colores.historial,
+                Modifier.weight(1f)
+            )
+
+            BotonControl(
+                "?",
+                TemaCalculadora.colores.ayuda,
+                Modifier.weight(1f)
+            )
+
+            BotonControl(
+                "☾",
+                MaterialTheme.colorScheme.primary,
+                Modifier.weight(1f)
+            )
+
+            BotonControl(
+                "X",
+                TemaCalculadora.colores.salir,
+                Modifier.weight(1f),
+                onClick = onSalir
+            )
         }
-        PantallaCalculadora("12 x 5", 20.sp)
-        PantallaCalculadora("195", 32.sp)
-        Box( modifier = Modifier
-            .fillMaxWidth()
-            .weight(1f)
-            .background(
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(12.dp)
-            )
-            .border(
-                width = 2.dp,
-                color = Color.Black,
-                shape = RoundedCornerShape(12.dp)
-            )
-            .padding(12.dp)) {
+        Spacer(modifier = Modifier.size(10.dp))
+        PantallaCalculadora("12 x 5", 20.sp, 40.dp)
+        Spacer(modifier = Modifier.size(10.dp))
+        PantallaCalculadora("195", 32.sp, 75.dp)
+        Spacer(modifier = Modifier.size(10.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .background(
+                    color = MaterialTheme.colorScheme.surface,
+                    shape = RoundedCornerShape(12.dp)
+                )
+                .border(
+                    width = 2.dp,
+                    color = Color.Black,
+                    shape = RoundedCornerShape(12.dp)
+                )
+                .padding(12.dp),
+            contentAlignment = Center
+
+        ) {
 
             TecladoCalculadora(onTeclaPulsada = { print(it) })
         }
@@ -79,7 +112,7 @@ fun CalculadoraScreenPre() {
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                CalculadoraScreen()
+                CalculadoraScreen({})
             }
         }
     }
@@ -101,7 +134,7 @@ fun CalculadoraScreenPreDark() {
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                CalculadoraScreen()
+                CalculadoraScreen({})
             }
         }
     }

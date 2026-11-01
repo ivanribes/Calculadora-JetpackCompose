@@ -1,8 +1,12 @@
 package com.ivanribes.calculadorajcivanribes.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -15,18 +19,22 @@ import androidx.compose.ui.unit.sp
 
 
 @Composable
-fun BotonControl(texto: String, color: Color) {
-    Button(onClick = {},
-        modifier = Modifier.size(50.dp),
+fun BotonControl(
+    texto: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {}
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.aspectRatio(1f).border(width = 2.dp, color = Color.Black, shape = CircleShape),
         shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(containerColor = color),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = color
+        ),
         contentPadding = PaddingValues(0.dp)
     ) {
-        Text(
-            text = texto,
-            fontSize = 24.sp,
-            color = Color.White
-        )
+        Text(texto)
     }
 }
 

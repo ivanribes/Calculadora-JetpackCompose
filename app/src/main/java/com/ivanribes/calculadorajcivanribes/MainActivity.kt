@@ -10,8 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.ivanribes.calculadorajcivanribes.ui.screens.CalculadoraScreen
+import com.ivanribes.calculadorajcivanribes.ui.screens.DespedidaScreen
 import com.ivanribes.calculadorajcivanribes.ui.screens.InicioScreen
 import com.ivanribes.calculadorajcivanribes.ui.theme.CalculadoraJCIvanRibesTheme
 
@@ -21,9 +27,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CalculadoraJCIvanRibesTheme {
+
+                var pantallaActual by remember { mutableStateOf("inicio") }
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                        InicioScreen()
+
+                        when (pantallaActual) {
+                            "inicio" -> InicioScreen(
+                                onEmpezar = { pantallaActual = "calculadora" }
+                            )
+
+                            "calculadora" -> CalculadoraScreen(
+                                onSalir = { pantallaActual = "despedida" }
+                            )
+
+                            "despedida" -> DespedidaScreen(
+                                onVolver = { pantallaActual = "inicio" }
+                            )
+                        }
                     }
                 }
             }

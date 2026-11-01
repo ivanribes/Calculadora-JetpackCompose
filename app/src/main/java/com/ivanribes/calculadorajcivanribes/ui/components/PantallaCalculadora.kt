@@ -14,17 +14,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivanribes.calculadorajcivanribes.ui.theme.CalculadoraJCIvanRibesTheme
 
 @Composable
-fun PantallaCalculadora(texto: String, tamanioTexto: TextUnit) {
+fun PantallaCalculadora(texto: String, tamanioTexto: TextUnit, altura: Dp) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(75.dp)
+            .height(altura)
             .background(
                 color = MaterialTheme.colorScheme.primary,
                 shape = RoundedCornerShape(12.dp)
@@ -34,7 +35,7 @@ fun PantallaCalculadora(texto: String, tamanioTexto: TextUnit) {
                 color = Color.Black,
                 shape = RoundedCornerShape(12.dp)
             )
-            .padding(16.dp),
+            .padding(8.dp),
         contentAlignment = Alignment.CenterEnd
     ) {
         Text(
@@ -50,7 +51,7 @@ fun PantallaCalculadora(texto: String, tamanioTexto: TextUnit) {
 @Composable
 fun PantallaPre() {
     CalculadoraJCIvanRibesTheme(darkTheme = false) {
-        PantallaCalculadora("-", 30.sp)
+        PantallaCalculadora("-", 30.sp, 75.dp)
     }
 }
 
@@ -58,6 +59,6 @@ fun PantallaPre() {
 @Composable
 fun PantallaPreDark() {
     CalculadoraJCIvanRibesTheme(darkTheme = true) {
-        PantallaCalculadora("-", 30.sp)
+        PantallaCalculadora("-", 30.sp, 75.dp)
     }
 }

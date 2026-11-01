@@ -7,12 +7,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -38,7 +40,7 @@ import com.ivanribes.calculadorajcivanribes.ui.theme.FondoClaro
 
 
 @Composable
-fun DespedidaScreen() {
+fun DespedidaScreen(onVolver: () -> Unit) {
 
     Column(
         modifier = Modifier
@@ -48,30 +50,47 @@ fun DespedidaScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(top = 70.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 70.dp)
+                .height(160.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text(text = "HASTA PRONTO",
+            Text(
+                text = "HASTA PRONTO",
                 fontSize = 22.sp,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.secondary)
-            Text(text = "ADIÓS",
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(
+                text = "ADIÓS",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground)
-            Text(text = "Esperamos verte de nuevo pronto",
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                text = "Esperamos verte de nuevo pronto",
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.secondary)
+                color = MaterialTheme.colorScheme.secondary,
+            )
         }
         Box(
             modifier = Modifier.weight(1f),
             contentAlignment = Alignment.Center
         ) {
-            Box(modifier = Modifier.fillMaxWidth()
-                .aspectRatio(1f)
-                .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(12.dp)).border(width = 2.dp, color = Color.Black, shape = RoundedCornerShape(12.dp))) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .background(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    .border(width = 2.dp, color = Color.Black, shape = RoundedCornerShape(12.dp))
+            ) {
                 Image(
                     painter = painterResource(R.drawable.logo),
                     contentDescription = "Logo",
@@ -81,20 +100,30 @@ fun DespedidaScreen() {
 
             }
         }
-        Column(Modifier.fillMaxWidth(),
+        Column(
+            Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = {},
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Button(
+                onClick = onVolver,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(65.dp),
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = Color.Black),
-                border = BorderStroke(2.dp, Color.Black)) {
-                Text(text = "<- VOLVER AL INICIO",
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = Color.Black
+                ),
+                border = BorderStroke(2.dp, Color.Black)
+            ) {
+                Text(
+                    text = "<- VOLVER AL INICIO",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp)
+                    fontSize = 22.sp
+                )
             }
+            Spacer(modifier = Modifier.height(20.dp))
         }
     }
 }
@@ -107,14 +136,16 @@ fun DespedidaScreen() {
 @Composable
 fun DespedidaScreenPre() {
     CalculadoraJCIvanRibesTheme(darkTheme = false) {
-        Scaffold(modifier = Modifier.fillMaxSize(),
-            containerColor = FondoClaro) { innerPadding ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = FondoClaro
+        ) { innerPadding ->
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                DespedidaScreen()
+                DespedidaScreen({})
             }
         }
     }
@@ -128,14 +159,17 @@ fun DespedidaScreenPre() {
 @Composable
 fun DespedidaScreenPreDark() {
     CalculadoraJCIvanRibesTheme(darkTheme = true) {
-        Scaffold(modifier = Modifier.fillMaxSize(),
-            containerColor = MaterialTheme.colorScheme.background) { innerPadding ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = MaterialTheme.colorScheme.background
+        ) { innerPadding ->
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                DespedidaScreen()            }
+                DespedidaScreen({})
+            }
         }
     }
 }
